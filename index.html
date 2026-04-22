@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Accept Proposal | AI with Soul</title>
+<title>Proposal Accepted | AI with Soul</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #FDF6EE;
-    --cream-dark: #F5EDE3;
     --rose-gold: #C4917B;
     --rose-gold-light: #D4A999;
     --rose-gold-pale: #F0DDD6;
@@ -29,11 +28,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 24px;
   }
 
   .card {
     max-width: 520px;
-    width: 90%;
+    width: 100%;
     background: white;
     border-radius: 16px;
     padding: 48px 40px;
@@ -61,9 +61,32 @@
     margin-bottom: 24px;
   }
 
+  .check-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    animation: scaleIn 0.5s ease-out;
+  }
+
+  @keyframes scaleIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .check-circle svg {
+    width: 36px;
+    height: 36px;
+  }
+
   h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
+    font-size: 2.2rem;
     font-weight: 400;
     color: var(--navy);
     margin-bottom: 16px;
@@ -78,102 +101,20 @@
     margin-bottom: 16px;
   }
 
-  .option-tag {
-    display: inline-block;
-    background: var(--cream);
-    border: 1px solid var(--rose-gold-pale);
-    padding: 8px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    color: var(--navy);
-    font-weight: 400;
-    margin: 8px 4px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .option-tag:hover, .option-tag.selected {
-    background: var(--rose-gold);
-    color: white;
-    border-color: var(--rose-gold);
-  }
-
-  .option-selector {
-    margin: 24px 0;
-  }
-
-  .option-selector label {
-    font-size: 13px;
-    color: var(--text-light);
-    display: block;
-    margin-bottom: 12px;
-  }
-
-  .confirm-btn {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-light));
-    color: white;
-    border: none;
-    padding: 16px 40px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: all 0.3s;
-    margin-top: 8px;
-  }
-
-  .confirm-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(196,145,123,0.3);
-  }
-
-  .confirm-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-  }
-
-  /* Confirmation state */
-  .confirmation { display: none; }
-
-  .confirmation.show { display: block; }
-  .accept-form.hide { display: none; }
-
-  .check-circle {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-light));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 24px;
-  }
-
-  .check-circle svg {
-    width: 32px;
-    height: 32px;
-  }
-
   .timeline {
     text-align: left;
-    margin: 24px 0 0;
+    margin: 28px 0;
     padding: 0;
     list-style: none;
   }
 
   .timeline li {
-    padding: 12px 0;
-    padding-left: 28px;
+    padding: 14px 0 14px 28px;
     position: relative;
     font-size: 14px;
     font-weight: 300;
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.6;
     border-left: 2px solid var(--rose-gold-pale);
   }
 
@@ -181,7 +122,7 @@
     content: '';
     position: absolute;
     left: -6px;
-    top: 16px;
+    top: 18px;
     width: 10px;
     height: 10px;
     border-radius: 50%;
@@ -192,91 +133,89 @@
     border-left-color: transparent;
   }
 
-  .footer-note {
+  .timeline li strong {
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .signoff {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rose-gold-pale);
+  }
+
+  .signoff p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  .signoff .name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--rose-gold);
+    font-style: normal;
+    letter-spacing: 1px;
+  }
+
+  .contact {
     font-size: 12px;
     color: var(--text-light);
-    margin-top: 24px;
+    margin-top: 20px;
+  }
+
+  .contact a {
+    color: var(--rose-gold);
+    text-decoration: none;
   }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <!-- Accept form -->
-  <div class="accept-form" id="acceptForm">
-    <div class="brand">AI with Soul</div>
-    <h1>Confirm your proposal</h1>
-    <p>Gabby, you're one click away from getting started. Select which option you'd like and hit confirm - I'll have your contracts ready the same day.</p>
+  <div class="brand">AI with Soul</div>
 
-    <div class="option-selector">
-      <label>Which option works for you?</label>
-      <span class="option-tag" data-option="A" onclick="selectOption(this)">Option A - Aria + Build With You</span>
-      <span class="option-tag" data-option="B" onclick="selectOption(this)">Option B - Aria Only</span>
-    </div>
-
-    <button class="confirm-btn" id="confirmBtn" disabled onclick="submitAcceptance()">Confirm Acceptance</button>
-
-    <p class="footer-note" style="margin-top: 20px;">This confirms your interest. Nothing is charged until contracts are signed.</p>
+  <div class="check-circle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
   </div>
 
-  <!-- Confirmation message -->
-  <div class="confirmation" id="confirmation">
-    <div class="check-circle">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-    </div>
-    <h1>You're in, Gabby!</h1>
-    <p>I'm so excited to work with you. Here's what happens next:</p>
+  <h1>You're in, Gabby!</h1>
+  <p>I'm so excited to get started with you. Here's exactly what happens next:</p>
 
-    <ul class="timeline">
-      <li>Your contracts will land in your inbox within 24 hours</li>
-      <li>Once signed and your first payment is received, onboarding starts immediately</li>
-      <li>We'll book your first session and get Aria's build underway</li>
-    </ul>
+  <ul class="timeline">
+    <li><strong>Your contract is on its way</strong> - it will land in your inbox within 24 hours</li>
+    <li><strong>Once signed</strong> - your first payment invoice goes out immediately</li>
+    <li><strong>As soon as payment lands</strong> - I start your rebrand, website build, and we book your onboarding session</li>
+  </ul>
 
-    <p class="footer-note">Questions in the meantime? Email me at hello@aiwithsoul.com.au</p>
+  <div class="signoff">
+    <p>Can't wait to build this with you.</p>
+    <p class="name">Kelly x</p>
   </div>
+
+  <p class="contact">Questions? <a href="mailto:hello@aiwithsoul.com.au">hello@aiwithsoul.com.au</a></p>
 </div>
 
-<!-- FormSubmit hidden form -->
-<form id="notifyForm" action="https://formsubmit.co/kwotherspoon1982@gmail.com" method="POST" style="display:none;">
-  <input type="text" name="client" value="Gabby Polson - Zen Skin Spa">
-  <input type="text" name="action" value="PROPOSAL ACCEPTED">
-  <input type="text" name="option" id="selectedOption" value="">
-  <input type="text" name="_subject" value="PROPOSAL ACCEPTED - Gabby Polson (Zen Skin Spa)">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="">
-</form>
-
+<!-- Notify Kelly on page load -->
 <script>
-  let chosen = null;
+  (function() {
+    const data = new FormData();
+    data.append('client', 'Gabby Polson - Zen Skin Spa');
+    data.append('action', 'PROPOSAL ACCEPTED');
+    data.append('timestamp', new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane' }));
+    data.append('_subject', 'PROPOSAL ACCEPTED - Gabby Polson (Zen Skin Spa)');
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
 
-  function selectOption(el) {
-    document.querySelectorAll('.option-tag').forEach(t => t.classList.remove('selected'));
-    el.classList.add('selected');
-    chosen = el.dataset.option;
-    document.getElementById('confirmBtn').disabled = false;
-  }
-
-  function submitAcceptance() {
-    if (!chosen) return;
-
-    const optionText = chosen === 'A' ? 'Option A - Aria + Build With You' : 'Option B - Aria Only';
-    document.getElementById('selectedOption').value = optionText;
-
-    // Send notification to Kelly via FormSubmit (fire and forget)
-    const formData = new FormData(document.getElementById('notifyForm'));
     fetch('https://formsubmit.co/ajax/kwotherspoon1982@gmail.com', {
       method: 'POST',
-      body: formData
+      body: data
     }).catch(() => {});
-
-    // Show confirmation immediately
-    document.getElementById('acceptForm').classList.add('hide');
-    document.getElementById('confirmation').classList.add('show');
-  }
+  })();
 </script>
 
 </body>
